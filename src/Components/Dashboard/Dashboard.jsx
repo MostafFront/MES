@@ -37,8 +37,8 @@ const ApexChart = ({ percentage }) => {
     };
 
     return (
-        <div className='relative flex items-center justify-center'>
-            <div id="chart">
+        <div className='relative flex items-center justify-center w-full'>
+            <div id="chart" className='w-full flex justify-center'>
                 <ReactApexChart
                     options={options}
                     series={series}
@@ -104,11 +104,11 @@ const AssemblySection = () => {
         <div className='flex flex-col w-full '>
             {Object.keys(groupedData).map(category => (
                 <div key={category} className='flex flex-col mb-4  pb-2 mt-2  border-b border-[#EFEFEF]'>
-                    <p className='text-[#003F5C] text-sm uppercase font-medium'>{category}</p>
-                    <div className='flex items-start flex-wrap gap-5'>
+                    <p className='text-[#003F5C] text-sm uppercase font-semibold tracking-wide'>{category}</p>
+                    <div className='flex items-start flex-wrap gap-x-5 gap-y-1'>
                         {groupedData[category].map(item => (
                             <div className='flex justify-start items-center pb-2 mt-2 ' key={item.id}>
-                                <span className='p-1 mr-2 rounded-full' style={{ backgroundColor: item.color }}></span>
+                                <span className='p-1 mr-2 rounded-full shrink-0' style={{ backgroundColor: item.color }}></span>
                                 <p className='font-medium text-xs' style={{ color: item.color === '#D0D7DA' ? '#D0D7DA' : '#707070' }}>
                                     {item.text}
                                 </p>
@@ -134,12 +134,12 @@ const notifications = [
 ];
 
 const NotificationItem = ({ notification }) => (
-    <div className='flex justify-between items-start w-full border-[#EFEFEF] border-b p-1 gap-5'>
-        <div className='flex flex-col items-center justify-center w-[20%]'>
-            <i className={`fa-solid fa-${notification.icon} text-lg text-[#0000001A]`}></i>
-            <p className='text-xs text-[#0000001A]'>{notification.type}</p>
+    <div className='flex justify-between items-start w-full border-[#EFEFEF] border-b px-2 py-3 gap-3 sm:gap-5 hover:bg-[#F4F7FE]'>
+        <div className='flex flex-col items-center justify-center w-[20%] shrink-0'>
+            <i className={`fa-solid fa-${notification.icon} text-lg text-[#2D62ED]`}></i>
+            <p className='text-xs text-[#9D9D9D]'>{notification.type}</p>
         </div>
-        <div className='flex flex-col items-start w-[80%]'>
+        <div className='flex flex-col items-start w-[80%] min-w-0'>
             <p className='text-sm text-[#464646]'>{notification.message}</p>
             <div className='flex items-center justify-between w-full'>
                 <p className='font-medium text-[#464646] text-xs uppercase'>id</p>
@@ -150,12 +150,12 @@ const NotificationItem = ({ notification }) => (
 );
 
 const AlertItem = ({ alert }) => (
-    <div className='flex justify-between items-start w-full border-[#EFEFEF] border-b p-1 gap-5'>
-        <div className='flex flex-col items-center justify-center w-[20%]'>
-            <i className={`fa-solid fa-${alert.icon} text-lg text-[#0000001A]`}></i>
-            <p className='text-xs text-[#0000001A]'>{alert.type}</p>
+    <div className='flex justify-between items-start w-full border-[#EFEFEF] border-b px-2 py-3 gap-3 sm:gap-5 hover:bg-[#F4F7FE]'>
+        <div className='flex flex-col items-center justify-center w-[20%] shrink-0'>
+            <i className={`fa-solid fa-${alert.icon} text-lg text-[#EC5967]`}></i>
+            <p className='text-xs text-[#9D9D9D]'>{alert.type}</p>
         </div>
-        <div className='flex flex-col items-start w-[80%]'>
+        <div className='flex flex-col items-start w-[80%] min-w-0'>
             <p className='text-sm text-[#464646]'>{alert.message}</p>
             <div className='flex items-center justify-between w-full'>
                 <p className='font-medium text-[#464646] text-xs uppercase'>id</p>
@@ -220,24 +220,24 @@ export default function Dashboard() {
     return (
         <>
             <SideBar />
-            <div className='absolute top-0 right-0  min-h-full w-[90%] bg-[#F4F7FE] flex flex-col'>
+            <div className='absolute inset-y-0 right-0 left-0 md:left-20 overflow-y-auto bg-[#F4F7FE] flex flex-col'>
                 <DashboardBar activeButton={activeButton} onButtonClick={handleButtonClick} />
-                <div className='p-4 mx-auto w-full h-full flex flex-col rounded-md'>
-                    <div className='flex items-start min-h-[5%] mb-5'>
-                        <p className='font-medium text-[#003F5C]'>Dashboard</p>
+                <div className='p-3 sm:p-4 mx-auto w-full max-w-[1600px] flex flex-col rounded-md'>
+                    <div className='flex items-start min-h-[5%] mb-3 sm:mb-5'>
+                        <p className='font-semibold text-lg sm:text-xl text-[#003F5C]'>Dashboard</p>
                     </div>
-                    <div className='flex items-start justify-between h-[95%] gap-5'>
-                        <div className='flex flex-col items-center justify-start h-full gap-y-10 w-[75%]'>
+                    <div className='flex flex-col xl:flex-row items-stretch xl:items-start justify-between gap-5'>
+                        <div className='flex flex-col items-center justify-start gap-y-5 sm:gap-y-6 w-full xl:w-[75%] min-w-0'>
                             <div className='flex items-center w-full h-auto'>
-                                <div className='flex justify-between items-start gap-2 h-full w-full'>
+                                <div className='flex flex-col lg:flex-row justify-between items-stretch gap-3 sm:gap-4 w-full'>
 
-                                    <div className='flex flex-col p-3 bg-[#FFFFFF] rounded-md gap-y-1 shadow-md w-[30%]'>
+                                    <div className='flex flex-col p-3 sm:p-4 bg-[#FFFFFF] rounded-2xl gap-y-1 shadow-md w-full lg:w-[30%] border-t-4 border-[#2D62ED]'>
                                         <div className='flex items-start justify-start gap-2 border-b-2 border-[#E0E7F1] pb-2'>
-                                            <i className="fa-solid fa-qrcode text-[#000000] text-ms"></i>
-                                            <p className='text-[#000000] font-medium text-xs capitalize'>Total Production</p>
+                                            <i className="fa-solid fa-qrcode text-[#2D62ED] text-ms"></i>
+                                            <p className='text-[#000000] font-semibold text-xs capitalize'>Total Production</p>
                                         </div>
-                                        <div className='flex flex-col justify-start items-start bg-[#FFFFFF] my-1 h-auto p-2 w-full gap-y-10'>
-                                            <div className='flex justify-start items-center text-[#3D5161] font-bold gap-x-8 text-center'>
+                                        <div className='flex flex-col justify-start items-start bg-[#FFFFFF] my-1 h-auto p-2 w-full gap-y-6 sm:gap-y-10'>
+                                            <div className='flex flex-wrap justify-start items-center text-[#3D5161] font-bold gap-x-6 sm:gap-x-8 gap-y-3 text-center'>
                                                 <div className='flex flex-col items-start'>
                                                     <p className='font-medium text-lg text-[#000000]'>{data.production} <span className='text-xs pl-1 text-[#000000]'>KM</span></p>
                                                     <p className='font-medium text-xs text-[#2D62ED]'>Total Production</p>
@@ -255,35 +255,35 @@ export default function Dashboard() {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className='flex flex-col p-3 bg-[#FFFFFF] rounded-md gap-y-1 h-full shadow-md w-[40%]'>
+                                    <div className='flex flex-col p-3 sm:p-4 bg-[#FFFFFF] rounded-2xl gap-y-1 h-full shadow-md w-full lg:w-[40%] border-t-4 border-[#2D62ED]'>
                                         <div className='flex items-center justify-start gap-2 border-b-2 border-[#E0E7F1] pb-2'>
-                                            <i className="fa-solid fa-sliders text-[#000000] text-ms"></i>
-                                            <p className='text-[#000000] font-medium text-xs capitalize'>Performance Indicator KPI</p>
+                                            <i className="fa-solid fa-sliders text-[#2D62ED] text-ms"></i>
+                                            <p className='text-[#000000] font-semibold text-xs capitalize'>Performance Indicator KPI</p>
                                         </div>
-                                        <div className='flex justify-center items-center bg-[#FFFFFF] my-1 h-auto p-2 w-full'>
+                                        <div className='flex justify-center items-center bg-[#FFFFFF] my-1 h-auto p-0 sm:p-2 w-full'>
                                             <div className='flex justify-between items-center text-[#000000] font-bold text-center w-full'>
-                                                <div className='flex flex-col items-center w-1/3'>
+                                                <div className='flex flex-col items-center w-1/3 min-w-0'>
                                                     <ApexChart percentage={data.availability} />
                                                     <p className='font-medium text-xs'>Availability</p>
                                                 </div>
-                                                <div className='flex flex-col items-center w-1/3'>
+                                                <div className='flex flex-col items-center w-1/3 min-w-0'>
                                                     <ApexChart percentage={data.performance} />
                                                     <p className='font-medium text-xs'>Performance</p>
                                                 </div>
-                                                <div className='flex flex-col items-center w-1/3'>
+                                                <div className='flex flex-col items-center w-1/3 min-w-0'>
                                                     <ApexChart percentage={data.quality} />
                                                     <p className='font-medium text-xs'>Quality</p>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className='flex flex-col p-3 bg-[#FFFFFF] rounded-md gap-y-1 shadow-md w-[30%]'>
+                                    <div className='flex flex-col p-3 sm:p-4 bg-[#FFFFFF] rounded-2xl gap-y-1 shadow-md w-full lg:w-[30%] border-t-4 border-[#2D62ED]'>
                                         <div className='flex items-start justify-start gap-2 border-b-2 border-[#E0E7F1] pb-2'>
-                                            <i className="fa-solid fa-leaf text-[#000000] text-ms"></i>
-                                            <p className='text-[#000000] font-medium text-xs capitalize'>Material Consumption</p>
+                                            <i className="fa-solid fa-leaf text-[#2D62ED] text-ms"></i>
+                                            <p className='text-[#000000] font-semibold text-xs capitalize'>Material Consumption</p>
                                         </div>
-                                        <div className='flex flex-col items-start bg-[#FFFFFF] my-1 h-auto p-2 w-full gap-y-10'>
-                                            <div className='flex justify-start items-center text-[#3D5161] font-bold gap-x-8 text-center'>
+                                        <div className='flex flex-col items-start bg-[#FFFFFF] my-1 h-auto p-2 w-full gap-y-6 sm:gap-y-10'>
+                                            <div className='flex flex-wrap justify-start items-center text-[#3D5161] font-bold gap-x-6 sm:gap-x-8 gap-y-3 text-center'>
                                                 <div className='flex flex-col items-start'>
                                                     <p className='font-medium text-lg text-[#000000]'>{data.Consumption} <span className='text-xs pl-1 text-[#000000]'>KM</span></p>
                                                     <p className='font-medium text-xs text-[#2D62ED]'>Planned Consumption</p>
@@ -303,42 +303,42 @@ export default function Dashboard() {
                                     </div>
                                 </div>
                             </div>
-                            <div className='h-auto shadow-md flex p-3 flex-col items-center justify-start w-full rounded-md bg-[#FFFFFF]'>
-                                <div className='flex justify-between items-center border-b border-[#EFEFEF] w-full'>
+                            <div className='h-auto shadow-md flex p-3 sm:p-4 flex-col items-center justify-start w-full rounded-2xl bg-[#FFFFFF]'>
+                                <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-[#EFEFEF] w-full pb-2 sm:pb-0'>
                                     <div className='flex items-center gap-2'>
-                                        <i className="fa-solid fa-wave-square text-[#000000] text-sm"></i>
-                                        <p className='font-medium text-[#000000] text-xs'>Current Activity</p>
+                                        <i className="fa-solid fa-wave-square text-[#2D62ED] text-sm"></i>
+                                        <p className='font-semibold text-[#000000] text-xs'>Current Activity</p>
                                     </div>
-                                    <div className='flex justify-center items-center gap-10 pr-20 w-[50%]'>
-                                        <div className='flex items-center gap-5 border-b-2 border-[#2D62ED] pb-2'>
+                                    <div className='flex justify-start sm:justify-center items-center gap-6 sm:gap-10 sm:pr-4 lg:pr-20 w-full sm:w-auto sm:max-w-[60%] overflow-x-auto'>
+                                        <div className='flex items-center gap-3 sm:gap-5 border-b-2 border-[#2D62ED] pb-2'>
                                             <i className="fa-solid fa-sliders text-[#2D62ED] text-sm"></i>
                                             <p className='font-medium text-[#2D62ED] text-xs'>Function</p>
                                         </div>
-                                        <div className='flex gap-5'>
+                                        <div className='flex gap-3 sm:gap-5'>
                                             <i className="fa-solid items-center fa-route text-[#8D9192] text-sm"></i>
-                                            <p className='font-medium text-[#8D9192] text-xs'>Route</p>
+                                            <p className='font-medium text-[#8D9192] text-xs whitespace-nowrap'>Route</p>
                                         </div>
-                                        <div className='flex gap-5'>
+                                        <div className='flex gap-3 sm:gap-5'>
                                             <i className="fa-solid items-center fa-tag text-[#8D9192] text-sm"></i>
-                                            <p className='font-medium text-[#8D9192] text-xs'>Job Order</p>
+                                            <p className='font-medium text-[#8D9192] text-xs whitespace-nowrap'>Job Order</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className='flex justify-center items-center flex-col p-12 w-full'>
+                                <div className='flex justify-center items-center flex-col p-2 sm:p-6 lg:p-12 w-full'>
                                     <AssemblySection />
                                 </div>
                             </div>
                         </div>
                         {/* Alerts and Notifications Section */}
-                        <div className='flex flex-col justify-start items-center w-[25%] bg-[#FFFFFF] rounded-lg h-full'>
+                        <div className='flex flex-col justify-start items-center w-full xl:w-[25%] bg-[#FFFFFF] rounded-2xl shadow-md overflow-hidden h-full'>
                             <div className='w-full'>
                                 <div className='flex justify-start items-center gap-x-2 border-[#EFEFEF] border-b w-full'>
-                                    <div className='flex justify-start items-center px-6 py-4'>
-                                        <span className='p-1 mr-5 rounded-full bg-[#EC5967]'></span>
-                                        <p className="text-[#EC5967] text-sm font-medium uppercase">Alerts</p>
+                                    <div className='flex justify-start items-center px-4 sm:px-6 py-4'>
+                                        <span className='p-1 mr-3 sm:mr-5 rounded-full bg-[#EC5967]'></span>
+                                        <p className="text-[#EC5967] text-sm font-semibold uppercase">Alerts</p>
                                     </div>
                                 </div>
-                                <div className='flex flex-col justify-start items-center gap-3 w-full px-1.5 text-[#3D5161]'>
+                                <div className='flex flex-col justify-start items-center gap-1 w-full px-1.5 text-[#3D5161]'>
                                     {alerts.map((alert, index) => (
                                         <AlertItem key={index} alert={alert} />
                                     ))}
@@ -346,12 +346,12 @@ export default function Dashboard() {
                             </div>
                             <div className='w-full'>
                                 <div className='flex justify-start items-center gap-x-2 border-[#EFEFEF] border-b w-full'>
-                                    <div className='flex justify-start items-center px-6 py-4'>
-                                        <span className='p-1 mr-5 rounded-full bg-[#00D1DE]'></span>
-                                        <p className="text-[#00D1DE] text-sm font-medium uppercase">Notifications</p>
+                                    <div className='flex justify-start items-center px-4 sm:px-6 py-4'>
+                                        <span className='p-1 mr-3 sm:mr-5 rounded-full bg-[#00D1DE]'></span>
+                                        <p className="text-[#00D1DE] text-sm font-semibold uppercase">Notifications</p>
                                     </div>
                                 </div>
-                                <div className='flex flex-col justify-start items-start gap-3 w-full px-1.5 text-[#3D5161]'>
+                                <div className='flex flex-col justify-start items-start gap-1 w-full px-1.5 text-[#3D5161]'>
                                     {notifications.map((notification, index) => (
                                         <NotificationItem key={index} notification={notification} />
                                     ))}
@@ -365,4 +365,3 @@ export default function Dashboard() {
         </>
     )
 }
-

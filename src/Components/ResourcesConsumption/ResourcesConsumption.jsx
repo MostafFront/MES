@@ -213,39 +213,39 @@ export default function ResourcesConsumption() {
     <>
     
     <SideBar/>
-    <div className='absolute top-0 right-0 min-h-full w-[90%] bg-[#F4F7FE] flex flex-col'>
+    <div className='absolute inset-y-0 right-0 left-0 md:left-20 overflow-y-auto bg-[#F4F7FE] flex flex-col'>
         
         <ResourcesBar/> 
         <DashboardBar activeButton={activeButton} onButtonClick={handleButtonClick}/> 
           
-        <div className='p-4 mx-auto w-full h-full flex justify-start items-center  rounded-md'>
-            <div className='flex items-center justify-start flex-col pl-[2%] gap-7 w-full h-full '>
-                <div className='flex items-start justify-between h-auto gap-5 w-full'>
-                    <div className='flex flex-col items-center justify-start h-full gap-y-10 w-[90%] '>
-                        <div className='w-full flex items-start justify-between min-h-[5%]'>
-                            <p className=' font-medium text-[#003F5C] capitalize'>Resources \ Materials \ Consumption \ {activeSection}</p>
-                            <div className='flex justify-center items-start gap-2'>
-                              <div className='flex justify-center items-center bg-[#FFFFFF] shadow-sm shadow-[#0000001c] rounded-lg'>
+        <div className='p-3 sm:p-4 mx-auto w-full max-w-[1600px] flex justify-start items-start  rounded-md'>
+            <div className='flex items-center justify-start flex-col sm:pl-[2%] gap-5 sm:gap-7 w-full'>
+                <div className='flex flex-col xl:flex-row items-stretch xl:items-start justify-between h-auto gap-5 w-full'>
+                    <div className='flex flex-col items-center justify-start h-full gap-y-5 sm:gap-y-10 w-full xl:w-[75%] min-w-0'>
+                        <div className='w-full flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 min-h-[5%]'>
+                            <p className='font-semibold text-sm sm:text-base text-[#003F5C] capitalize'>Resources \ Materials \ Consumption \ {activeSection}</p>
+                            <div className='flex flex-wrap justify-start items-center gap-2'>
+                              <div className='flex justify-center items-center bg-[#FFFFFF] shadow-sm shadow-[#0000001c] rounded-lg p-0.5'>
                         
                                   <button
-                                    className={`px-5 py-2 font-medium text-xs ${
-                                        activeSection === 'process' ? 'bg-[#2D62ED] text-[#FFFFFF]  rounded-lg ' : 'text-[#B2BEC3]'
+                                    className={`px-3 sm:px-5 py-2 font-medium text-xs transition ${
+                                        activeSection === 'process' ? 'bg-[#2D62ED] text-[#FFFFFF]  rounded-lg shadow' : 'text-[#B2BEC3] hover:text-[#2D62ED]'
                                     }`}
                                     onClick={() => handleToggleTables('process')}
                                     >
                                      PROCESS
                                   </button>
                                   <button
-                                    className={`px-5 py-2 font-medium text-xs ${
-                                        activeSection === 'route' ? 'bg-[#2D62ED] text-[#FFFFFF]  rounded-lg ' : 'text-[#B2BEC3]'
+                                    className={`px-3 sm:px-5 py-2 font-medium text-xs transition ${
+                                        activeSection === 'route' ? 'bg-[#2D62ED] text-[#FFFFFF]  rounded-lg shadow' : 'text-[#B2BEC3] hover:text-[#2D62ED]'
                                     }`}
                                     onClick={() => handleToggleTables('route')}
                                     >
                                      ROUTES
                                   </button>
                                   <button
-                                    className={`px-5 py-2 font-medium text-xs ${
-                                        activeSection === 'job' ? 'bg-[#2D62ED] text-[#FFFFFF]  rounded-lg ' : 'text-[#B2BEC3]'
+                                    className={`px-3 sm:px-5 py-2 font-medium text-xs transition ${
+                                        activeSection === 'job' ? 'bg-[#2D62ED] text-[#FFFFFF]  rounded-lg shadow' : 'text-[#B2BEC3] hover:text-[#2D62ED]'
                                     }`}
                                     onClick={() => handleToggleTables('job')}
                                     >
@@ -253,21 +253,21 @@ export default function ResourcesConsumption() {
                                   </button>
 
                               </div>
-                              <Link to={'/AddCataloge'} className='text-[#FFFFFF] bg-[#2D62ED] font-medium uppercase text-xs px-5 py-2  rounded-xl'>
+                              <Link to={'/AddCataloge'} className='text-[#FFFFFF] bg-[#2D62ED] hover:bg-[#2552c9] transition shadow-md font-medium uppercase text-xs px-5 py-2.5 rounded-xl whitespace-nowrap'>
                                   <i class="fa-solid fa-plus pr-4 "></i>
                                   add new
                               </Link>
                             </div>
                         </div> 
-                        <div className='flex items-center justify-between w-full gap-10 h-auto '>
-                            <div className='flex  justify-between items-start gap-5 h-full w-full'>
-                                <div className='flex flex-col p-3 bg-[#FFFFFF] rounded-md gap-y-1 shadow-md shadow-[#0000001A] w-[30%]'>
+                        <div className='flex items-center justify-between w-full gap-3 h-auto '>
+                            <div className='flex flex-col lg:flex-row justify-between items-stretch gap-3 sm:gap-5 h-full w-full'>
+                                <div className='flex flex-col p-3 sm:p-4 bg-[#FFFFFF] rounded-2xl border-t-4 border-[#2D62ED] gap-y-1 shadow-md shadow-[#0000001A] w-full lg:w-[30%]'>
                                     <div className='flex items-center justify-start gap-2 border-b-2 border-[#E0E7F1] pb-2'>
-                                        <i class="fa-solid fa-leaf text-[#000000] text-ms"></i>
-                                        <p className='text-[#000000] font-medium text-xs capitalize'>Total Material Consumption</p>
+                                        <i class="fa-solid fa-leaf text-[#2D62ED] text-ms"></i>
+                                        <p className='text-[#000000] font-semibold text-xs capitalize'>Total Material Consumption</p>
                                     </div>
-                                    <div className='flex flex-col items-start bg-[#FFFFFF] my-1 h-auto p-2 w-full gap-y-10'>
-                                        <div className='flex  justify-start items-center text-[#3D5161] font-bold gap-x-8  text-center'>
+                                    <div className='flex flex-col items-start bg-[#FFFFFF] my-1 h-auto p-2 w-full gap-y-6 sm:gap-y-10'>
+                                        <div className='flex flex-wrap justify-start items-center text-[#3D5161] font-bold gap-x-6 sm:gap-x-8 gap-y-3 text-center'>
                                             <div className='flex flex-col items-start'>
                                                 <p className='font-medium text-lg text-[#000000]'>{data.production}<span className='text-xs pl-1 text-[#000000]'>KM</span></p>
                                                 <p className='font-medium text-xs text-[#2D62ED] text-start'>Actual Material Weight</p>
@@ -285,20 +285,21 @@ export default function ResourcesConsumption() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className='flex flex-col p-3 bg-[#FFFFFF] rounded-md gap-y-1 shadow-md shadow-[#0000001A] w-[70%]'>
+                                <div className='flex flex-col p-3 sm:p-4 bg-[#FFFFFF] rounded-2xl border-t-4 border-[#2D62ED] gap-y-1 shadow-md shadow-[#0000001A] w-full lg:w-[70%] min-w-0'>
                                     <div className='flex items-center justify-start gap-2 border-b-2 border-[#E0E7F1] pb-2'>
-                                        <i class="fa-solid fa-signal text-[#000000] text-ms"></i>
-                                        <p className='text-[#000000] font-medium text-xs capitalize'>Material Weights Planned Vs Actual</p>
+                                        <i class="fa-solid fa-signal text-[#2D62ED] text-ms"></i>
+                                        <p className='text-[#000000] font-semibold text-xs capitalize'>Material Weights Planned Vs Actual</p>
                                     </div>
-                                    <div className='flex justify-center items-end bg-[#FFFFFF] my-1 h-fu11 p-5 w-full gap-x-10'>
+                                    <div className='flex justify-center items-end bg-[#FFFFFF] my-1 h-full p-3 sm:p-5 w-full gap-x-3 sm:gap-x-6 lg:gap-x-10 overflow-x-auto'>
                                         {barDataHistory[activeButton].map((bar, index) => (
                                             <div
                                             key={index}
-                                            className={`h-[${bar.height}] bg-[${bar.bgColor}] rounded-full w-1.5 -rotate-180`}
+                                            className='rounded-full w-1.5 shrink-0 -rotate-180'
+                                            style={{ height: bar.height, backgroundColor: bar.bgColor }}
                                             >
                                             <div
-                                                className={`bg-[${bar.contentColor}] w-1.5 rounded-full`}
-                                                style={{ height: bar.contentHeight }}
+                                                className='w-1.5 rounded-full'
+                                                style={{ height: bar.contentHeight, backgroundColor: bar.contentColor }}
                                             />
                                             </div>
                                         ))}
@@ -306,32 +307,32 @@ export default function ResourcesConsumption() {
                                 </div>
                             </div>
                         </div>
-                        <div className='h-auto shadow-md shadow-[#0000001A] flex p-3 flex-col items-center justify-start w-full rounded-md max-h-full bg-[#FFFFFF]'>
-                                <div className='flex justify-between items-center border-b border-[#EFEFEF] w-full '>
+                        <div className='h-auto shadow-md shadow-[#0000001A] flex p-3 sm:p-4 flex-col items-center justify-start w-full rounded-2xl max-h-full bg-[#FFFFFF]'>
+                                <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-[#EFEFEF] w-full pb-2 sm:pb-0'>
                                     <div className='flex items-center gap-2'>
-                                        <i class="fa-solid fa-leaf text-[#000000] text-sm"></i>
-                                        <p className='font-medium text-[#000000] text-xs'>Material Supplier Records</p>
+                                        <i class="fa-solid fa-leaf text-[#2D62ED] text-sm"></i>
+                                        <p className='font-semibold text-[#000000] text-xs'>Material Supplier Records</p>
                                     </div>
-                                    <div className='flex justify-center items-center gap-10 pr-20 w-[50%]'>
-                                        <div className='flex items-center gap-5 border-b-2 border-[#2D62ED] pb-2'>
+                                    <div className='flex justify-start sm:justify-center items-center gap-6 sm:gap-10 sm:pr-4 lg:pr-20 w-full sm:w-auto overflow-x-auto'>
+                                        <div className='flex items-center gap-3 sm:gap-5 border-b-2 border-[#2D62ED] pb-2'>
                                             <i class="fa-solid fa-list text-[#2D62ED] text-sm"></i>
-                                            <p className='font-medium text-[#2D62ED] text-xs'>Consumption List</p>
+                                            <p className='font-medium text-[#2D62ED] text-xs whitespace-nowrap'>Consumption List</p>
                                         </div>
-                                        <div className='flex gap-5'>
+                                        <div className='flex gap-3 sm:gap-5'>
                                             <i class="fa-solid items-center fa-chart-gantt text-[#8D9192] text-sm"></i>
-                                            <p className='font-medium text-[#8D9192] text-xs'>Consumption Chart</p>
+                                            <p className='font-medium text-[#8D9192] text-xs whitespace-nowrap'>Consumption Chart</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className='flex justify-center items-center flex-col p-5 w-full gap-4'>
-                                    <div className='flex justify-start items-start  w-full gap-16 pb-2 mt-2'>
-                                        <div class="relative border-b">
+                                <div className='flex justify-center items-stretch flex-col p-2 sm:p-5 w-full gap-4 overflow-x-auto'>
+                                    <div className='flex justify-start items-start  w-full gap-4 sm:gap-16 pb-2 mt-2'>
+                                        <div class="relative border-b w-full sm:w-80">
                                             <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                                                 <i class="fa-solid fa-magnifying-glass w-4 h-4 text-gray-400 text-xs"></i>
                                             </div>
                                             <input
                                                 type="text"
-                                                className="bg-[#FFFFFF] border-b border-transparent text-gray-900 text-xs focus:border-b-blue-500 w-full ps-10 p-2.5"
+                                                className="bg-[#FFFFFF] border-b border-transparent text-gray-900 text-base sm:text-xs focus:outline-none focus:border-b-blue-500 w-full ps-10 p-2.5"
                                                 placeholder="Search by Material Type"
                                                 value={searchScale}
                                                 onChange={(e) => setSearchScale(e.target.value)}
@@ -345,39 +346,39 @@ export default function ResourcesConsumption() {
                                 </div>
                         </div>
                     </div>
-                    <div className='flex flex-col justify-start items-center w-[25%] rounded-lg h-full gap-y-10'>
+                    <div className='flex flex-col justify-start items-center w-full xl:w-[25%] rounded-2xl h-full gap-y-5 sm:gap-y-10'>
                         <div className='relative w-full'>
                             <div className='absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none'>
                                 <i className='fa-solid fa-magnifying-glass w-4 h-4 text-gray-400'></i>
                             </div>
                             <input
                             type='text'
-                            className='bg-[#FFFFFF] border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5'
+                            className='bg-[#FFFFFF] border border-gray-300 text-gray-900 text-base sm:text-sm rounded-xl shadow-sm focus:ring-4 focus:ring-[#2D62ED]/30 focus:outline-none focus:border-[#2D62ED] block w-full ps-10 p-2.5'
                             placeholder='Search by Material Name - Type'
                             value={searchAlerts}
                             onChange={(e) => setSearchAlerts(e.target.value)}
                             required
                             />
                         </div>
-                        <div className='w-full bg-[#FFFFFF] rounded-lg'>
+                        <div className='w-full bg-[#FFFFFF] rounded-2xl shadow-md overflow-hidden'>
                             <div className='flex justify-start items-center gap-x-2 border-[#EFEFEF] border-b w-[100%]'>
-                                <div className='flex justify-start items-center px-6 py-4'>
-                                    <span className='p-1 mr-5 rounded-full bg-[#EC5967]'></span>
-                                    <p className='text-[#EC5967] text-sm font-medium uppercase'>Alerts</p>
+                                <div className='flex justify-start items-center px-4 sm:px-6 py-4'>
+                                    <span className='p-1 mr-3 sm:mr-5 rounded-full bg-[#EC5967]'></span>
+                                    <p className='text-[#EC5967] text-sm font-semibold uppercase'>Alerts</p>
                                 </div>
                             </div>
-                            <div className='flex flex-col justify-start items-center gap-3 w-[100%] px-1.5 text-[#3D5161] overscroll-contain'>
+                            <div className='flex flex-col justify-start items-center gap-1 w-[100%] px-1.5 text-[#3D5161] overscroll-contain'>
                             {filteredAlerts.length > 0 ? (
                                 filteredAlerts.map((alert, index) => (
                                 <div
                                     key={index}
-                                    className='flex justify-between items-start w-full border-[#EFEFEF] border-b p-1 gap-5'
+                                    className='flex justify-between items-start w-full border-[#EFEFEF] border-b px-2 py-3 gap-3 sm:gap-5 hover:bg-[#F4F7FE]'
                                 >
-                                    <div className='flex flex-col items-center justify-center w-[20%]'>
-                                    <i className={`fa-solid ${alert.icon} text-lg text-[#0000001A]`}></i>
-                                    <p className='text-xs text-[#0000001A]'>{alert.type}</p>
+                                    <div className='flex flex-col items-center justify-center w-[20%] shrink-0'>
+                                    <i className={`fa-solid ${alert.icon} text-lg text-[#EC5967]`}></i>
+                                    <p className='text-xs text-[#9D9D9D]'>{alert.type}</p>
                                     </div>
-                                    <div className='flex flex-col items-start w-[80%]'>
+                                    <div className='flex flex-col items-start w-[80%] min-w-0'>
                                     <p className='text-sm text-[#464646]'>{alert.description}</p>
                                     <div className='flex items-center justify-between w-full'>
                                         <p className='font-medium text-[#464646] text-xs uppercase'>ID</p>

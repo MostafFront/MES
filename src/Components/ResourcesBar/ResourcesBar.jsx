@@ -6,13 +6,13 @@ import { useState } from 'react';
 export default function ResourcesBar() {
   
   return (
-    <div className='pb-2 px-[5%] w-[100%] bg-[#FFFFFF] shadow-md shadow-[#272D3B33] border-b border-[#272D3B33]'>
-      <div className="container flex justify-between items-center ">
+    <div className='pb-2 pl-16 pr-2 sm:pr-4 md:px-[5%] w-[100%] bg-[#FFFFFF] shadow-md shadow-[#272D3B33] border-b border-[#272D3B33]'>
+      <div className="container max-w-full flex justify-start md:justify-between items-center overflow-x-auto">
         <NavLink
           to="/ResourcesTimeLine"
           className={({ isActive }) =>
-            `text-[#272D3B] text-sm font-medium uppercase w-[15%] text-center ${
-              isActive ? 'border-t-4 text-xl border-[#2D62ED]' : ''
+            `shrink-0 md:flex-1 whitespace-nowrap px-4 md:px-2 pt-2 pb-1 hover:bg-[#F4F7FE] transition text-[#272D3B] text-sm font-medium uppercase text-center ${
+              isActive ? 'border-t-4 md:text-xl border-[#2D62ED] text-[#2D62ED] font-bold' : 'border-t-4 border-transparent'
             }`
           }
         >
@@ -21,8 +21,8 @@ export default function ResourcesBar() {
         <NavLink
           to="/ResourcesSupply"
           className={({ isActive }) =>
-            `text-[#272D3B] text-sm font-medium uppercase w-[15%] text-center  ${
-              isActive ? 'border-t-4 text-xl border-[#2D62ED]' : ''
+            `shrink-0 md:flex-1 whitespace-nowrap px-4 md:px-2 pt-2 pb-1 hover:bg-[#F4F7FE] transition text-[#272D3B] text-sm font-medium uppercase text-center ${
+              isActive ? 'border-t-4 md:text-xl border-[#2D62ED] text-[#2D62ED] font-bold' : 'border-t-4 border-transparent'
             }`
           }
         >
@@ -31,8 +31,8 @@ export default function ResourcesBar() {
         <NavLink
           to="/ResourcesWeight"
           className={({ isActive }) =>
-            `text-[#272D3B] text-sm font-medium uppercase w-[15%] text-center ${
-              isActive ? 'border-t-4 text-xl border-[#2D62ED]' : ''
+            `shrink-0 md:flex-1 whitespace-nowrap px-4 md:px-2 pt-2 pb-1 hover:bg-[#F4F7FE] transition text-[#272D3B] text-sm font-medium uppercase text-center ${
+              isActive ? 'border-t-4 md:text-xl border-[#2D62ED] text-[#2D62ED] font-bold' : 'border-t-4 border-transparent'
             }`
           }
         >
@@ -41,8 +41,8 @@ export default function ResourcesBar() {
         <NavLink
           to="/ResourcesConsumption"
           className={({ isActive }) =>
-            `text-[#272D3B] text-sm font-medium uppercase w-[15%] text-center ${
-              isActive ? 'border-t-4 text-xl border-[#2D62ED]' : ''
+            `shrink-0 md:flex-1 whitespace-nowrap px-4 md:px-2 pt-2 pb-1 hover:bg-[#F4F7FE] transition text-[#272D3B] text-sm font-medium uppercase text-center ${
+              isActive ? 'border-t-4 md:text-xl border-[#2D62ED] text-[#2D62ED] font-bold' : 'border-t-4 border-transparent'
             }`
           }
         >
@@ -51,8 +51,8 @@ export default function ResourcesBar() {
         <NavLink
           to="/ResourcesProduct"
           className={({ isActive }) =>
-            `text-[#272D3B] text-sm font-medium uppercase w-[15%] text-center ${
-              isActive ? 'border-t-4 text-xl border-[#2D62ED]' : ''
+            `shrink-0 md:flex-1 whitespace-nowrap px-4 md:px-2 pt-2 pb-1 hover:bg-[#F4F7FE] transition text-[#272D3B] text-sm font-medium uppercase text-center ${
+              isActive ? 'border-t-4 md:text-xl border-[#2D62ED] text-[#2D62ED] font-bold' : 'border-t-4 border-transparent'
             }`
           }
         >
